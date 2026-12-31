@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class routine</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Routine">
+<meta name="description" content="Class routine, quiz dates and assignment deadlines in one calendar."><meta name="theme-color" content="#05090b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400..700&family=Oxanium:wght@400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#05090b;--ink:#eafcff;--soft:#93b0b6;--line:#1c3036;--blue:#5cefff;--link:#5cefff;--red:#ff5a68;--hi:#eaff4d;--tint:#0c1619;--f:Oxanium,"Exo 2",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{overflow-wrap:break-word;margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:var(--f);font-weight:650;line-height:1.05}h2{font-size:28px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.b{min-height:44px;padding:8px 18px;border-radius:99px;background:var(--blue);color:#032025;font-weight:650;box-shadow:0 0 22px #5cefff40}
+.b.q{background:#12242a;color:var(--ink);box-shadow:inset 0 0 0 1px #2c4a52}
+.t{min-height:44px;padding:8px 10px;color:var(--link);font-weight:600}.t.r{color:var(--red)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-inline:max(16px,calc((100vw - 1180px)/2))}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.full{min-height:100dvh;display:grid;align-content:center;padding-block:32px 48px;background:radial-gradient(110% 90% at 0 0,#0b5561 0,#07262d 45%,var(--bg) 100%)}
+.full h1{font-size:clamp(36px,8vw,52px)}.full>p{margin-top:8px;max-width:620px}.full form{padding:18px 0 0}.full form .b{justify-self:start;min-width:130px}
+#gate form{max-width:440px;margin-top:22px}.gi{font:600 22px var(--f)!important;min-height:56px!important}.cq{justify-self:start;padding-left:0;font-size:15px}
+#first form{max-width:520px}
+#me{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-bottom:10px}#me p{flex:1 1 170px;overflow-wrap:anywhere;padding-block:6px}
+@media(max-width:600px){#me p,#me label{flex-basis:100%!important}#me .t{padding:8px 0;margin-right:18px}}
+#mg{width:min(760px,100vw);padding:22px 20px 26px;overflow-y:auto}#mg form{padding:14px 0 0}#mg h3{font-size:20px}#mg section{border-top:1px solid var(--line);padding:20px 0}
+#mg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#mg li{border-bottom:1px solid var(--line);overflow-wrap:anywhere;line-height:1.3}#mg li.p{padding:9px 0}
+.u{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 0;min-height:52px}.u strong{display:block}
+.got{color:var(--blue);font-weight:650;font-size:18px}.ask{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.ask>span:first-child{flex:1 1 180px}.ask strong,.ask span span{display:block}.ok{color:var(--blue)}.wt{color:var(--hi)}.bell{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--red);color:#1d0306;font-size:14px;text-align:center}
+.src{display:inline-block;font:600 13px/1.4 "Exo 2",system-ui,sans-serif;color:var(--blue);background:#12343c;border-radius:99px;padding:1px 9px;vertical-align:2px}.clash{display:block;color:var(--red);font-weight:600;font-size:15px}.cd{font:600 20px var(--f)!important;text-transform:uppercase}.code{font:700 34px/1.2 var(--f);color:var(--blue);letter-spacing:.04em;margin:8px 0 12px}.cb:not(:empty){padding-bottom:16px}.ck{display:flex!important;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);font-weight:600}.ck input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.tag{font-weight:650;font-size:14px;padding:2px 10px;border-radius:99px;background:#12343c}.tag.cr{background:var(--blue);color:#032025}.tag.dcr{background:var(--hi);color:#10150a}.tag.no{background:#46151b;color:#ffd5d9}
+#mg li form{padding:4px 0 20px}#u-find{display:block;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;margin-block:12px 6px}
+</style>
+<div id="load" class="full band"><h1>Class routine</h1><p class="soft" id="lm">Loading…</p><p id="lo" hidden><button class="b q" data-out>Log out</button></p></div>
+<div id="gate" class="full band" hidden>
+<h1>Class routine</h1><p class="soft">Classes, quizzes and deadlines for your class.</p><p class="err" id="ge" role="alert" hidden></p>
+<form id="gs" novalidate><label>Student ID<input class="gi" id="g-id" inputmode="numeric" autocomplete="username" maxlength="12"></label><p class="err" id="se" role="alert" hidden></p><button class="b">Log in</button><p class="soft">You stay logged in on this device.</p><button class="t cq" type="button" id="cq">Are you a CR?</button></form>
+<form id="gc" novalidate hidden><h2>CR login</h2><label>Student ID<input class="gi" id="z-id" autocomplete="username" maxlength="80"></label><label>Password<input class="gi" id="z-pass" type="password" autocomplete="current-password"></label><p class="err" id="ze" role="alert" hidden></p><button class="b">Log in</button><button class="t cq" type="button" id="cb">Back to student login</button></form></div>
+<div id="first" class="full band" hidden><h1>Your profile</h1><p class="soft">Fill this in once to see your routine.</p><div id="ff"></div><p><button class="t" style="padding-left:0" data-out>Log out</button></p></div>
+<div id="main" hidden>
+<style>
+#top{background:radial-gradient(120% 130% at 12% 100%,#0b4a55 0,#07232a 45%,var(--bg) 100%);padding-block:18px 22px;border-bottom:1px solid #2a5661}
+#hud{display:flex;align-items:center;gap:22px;width:100%;text-align:left;padding:0;margin-bottom:22px}
+#ring{width:clamp(148px,40vw,210px);flex:none;overflow:visible}#ring circle{fill:none}#ring text{font-family:var(--f);fill:var(--ink);text-anchor:middle}
+#ring .seg{stroke:var(--blue);stroke-width:13;filter:drop-shadow(0 0 5px #5cefffb0)}#ring .past{stroke:#2b6c77;filter:none}
+#hud h2{font-size:clamp(23px,6vw,36px);overflow-wrap:anywhere;margin:4px 0 6px}#hud p{line-height:1.3}#hud .go{color:var(--link);font-weight:600;margin-top:10px}
+#top .row{display:flex;align-items:center;gap:8px}
+#top h1{font-size:clamp(26px,5vw,42px);flex:1}#top h1 small{display:block;font-size:16px;font-weight:500;color:var(--soft);margin-top:4px}
+.ar{width:44px;height:44px;border-radius:50%;background:#12343c;box-shadow:inset 0 0 0 1px #2f6470;color:var(--ink);font-size:22px;line-height:1;flex:none}
+#today{color:var(--link);font-weight:650;min-height:44px;padding:0 12px}
+#note{background:#131c0a;color:var(--hi);border-bottom:1px solid #4a5520;padding-block:12px}#note .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}#note p{flex:1 1 240px}
+#cols{display:grid;gap:36px;padding-block:14px 44px}
+@media(min-width:900px){#cols{grid-template-columns:minmax(0,1fr) 320px;gap:44px}}
+#wd,#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#wd span{text-align:center;font-size:14px;font-weight:650;padding:6px 0;color:var(--soft)}#wd .off{color:var(--red)}
+.c{position:relative;min-height:clamp(66px,12vw,104px);padding:6px 4px;background:var(--tint);box-shadow:inset 0 0 0 1px #15262b;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:12px;transition:background .15s}
+.c:hover{background:#13333b}.c.x{opacity:.35}.c:has(.now){box-shadow:inset 0 0 0 1.5px var(--blue),0 0 22px #5cefff30}.c.off .n{color:var(--red)}
+.n{position:relative;display:grid;place-items:center;width:34px;height:34px;font:600 18px/1 var(--f)}
+.n b{position:relative;font-weight:inherit;padding-top:2px}
+.n.h::before{content:"";position:absolute;inset:3px;background:var(--hi);border-radius:8px;box-shadow:0 0 14px #eaff4d70}
+.c .n.h{color:#10150a}
+.n svg{position:absolute;inset:-4px;width:42px;height:42px;fill:none;stroke:var(--red);stroke-width:2.6;filter:drop-shadow(0 0 4px #ff5a68)}
+.c .now:not(.h){color:var(--blue)}
+.d{display:flex;gap:3px;height:5px;margin-top:4px}.d i{width:7px;height:4px;border-radius:3px;background:var(--link);box-shadow:0 0 6px #5cefff90}
+.lb{display:none;width:100%;font-size:13px;line-height:1.25;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:4px}
+@media(min-width:700px){.lb{display:block}.c{align-items:flex-start}.n{margin-left:4px}}
+.lb.quiz,.lb.exam{color:var(--red);font-weight:650}
+#key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);padding-top:12px}
+#key u{text-decoration:none;padding:0 7px}#key .k1{border:2px solid var(--red);border-radius:50%}#key .k2{background:var(--hi);color:#10150a}
+#next h2{margin-bottom:6px}#pn{margin-top:34px}#pn .b,#pn .err{margin-top:12px}#pn .t{padding-left:0}
+.up{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.up em{font:650 28px/1 var(--f);color:var(--link);line-height:1}.up em small{display:block;font:500 13px/1.2 "Exo 2",sans-serif;color:var(--soft);margin-top:4px}
+.nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;margin:3px 0;overflow-wrap:anywhere}.up strong{display:block;line-height:1.25}.up.quiz em,.up.exam em{color:var(--red)}.up.did strong{text-decoration:line-through;opacity:.6}
+</style>
+<header id="top" class="band"><div id="me"></div><button id="hud" aria-label="Open today"><svg id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg><span id="nx"></span></button><div class="row"><h1 id="mon"></h1><button id="today">Today</button><button class="ar" id="prev" aria-label="Previous month">‹</button><button class="ar" id="nxt" aria-label="Next month">›</button></div></header>
+<div id="note" class="band" hidden><div class="row"><p id="msg"></p><button class="b" id="start" hidden>Add my first class</button></div></div>
+<div id="cols" class="band">
+<section aria-label="Calendar"><div id="wd"></div><div id="grid"></div>
+<p id="key"><span><u class="k1">8</u> quiz or exam</span><span><u class="k2">8</u> assignment due</span><span>Dashes: classes that day</span></p></section>
+<section id="next"><h2>Coming up</h2><div id="ups"></div><button class="b" id="addI" style="margin-top:16px" hidden>Add quiz or deadline</button><div id="pn" hidden></div></section>
+</div>
+<style>
+#week{background:var(--tint);padding-block:36px 56px}
+#week .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+#days{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+#days h3{font-size:19px;border-bottom:1px solid var(--blue);padding-bottom:7px}
+.w{display:block;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.w strong{display:block;line-height:1.25}.w span{font-size:15px}
+button.w:hover strong{color:var(--link)}
+</style>
+<section id="week" class="band"><div class="hd"><h2>Weekly routine</h2><span class="act"><button class="b q" id="addS" hidden>Add a subject</button><button class="b" id="addC" hidden>Add class</button></span></div><div id="days"></div></section>
+</div>
+<style>
+#day{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5;overscroll-behavior:contain}
+#dh{background:radial-gradient(120% 150% at 10% 110%,#0b5561 0,#07262d 50%,var(--bg) 100%);border-bottom:1px solid #2a5661;padding-block:14px 26px}
+#scan{position:fixed;inset:0 0 auto;height:3px;background:var(--blue);box-shadow:0 0 30px 6px #5cefff80;opacity:0;pointer-events:none}
+#dh .row{display:flex;gap:8px;align-items:center;margin-bottom:22px}#dh .row span{flex:1}
+#dh .big{display:flex;gap:18px;align-items:center}#dh .big>b{font-size:clamp(88px,24vw,150px);line-height:.8;font-family:var(--f);font-weight:700;padding-top:.08em;color:var(--blue);text-shadow:0 0 38px #5cefff70}
+#dh h1{font-size:clamp(30px,7vw,46px)}#dh p{opacity:.9;margin-top:6px}
+#db{padding-block:26px 90px;display:grid;gap:34px}
+@media(min-width:900px){#db{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}#db .cl{order:-1}}
+#db h2{margin-bottom:8px;font-size:25px}
+.k{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.k time{font-family:var(--f);font-weight:600;line-height:1.3}.k time small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.k strong{font-size:20px;line-height:1.2;display:block}.k.no strong{text-decoration:line-through}.k.no{color:var(--soft)}
+.k .live{display:inline-block;background:var(--hi);color:#10150a;font-weight:650;font-size:14px;padding:1px 9px;border-radius:4px;margin-top:4px}
+.k .t{padding-left:0;margin-right:12px}.gap{font-size:15px;color:var(--soft);padding:8px 0 8px 98px;border-bottom:1px solid var(--line)}
+.it{padding:14px 0;border-bottom:1px solid var(--line)}.it .ty{font-weight:700;font-size:15px}.it.quiz .ty,.it.exam .ty{color:var(--red)}.it.assignment .ty span{background:var(--hi);color:#10150a;padding:1px 8px;border-radius:4px}
+.it p{margin-top:8px}.it a{color:var(--link)}.it strong{display:block;font-size:20px;line-height:1.2;margin-top:4px}.it p{white-space:pre-wrap;overflow-wrap:anywhere}
+.it label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.it input{width:22px;height:22px;accent-color:var(--blue)}
+.it .t{padding-left:0;margin-right:12px}
+dialog{border:0;padding:0;width:min(520px,100vw);max-width:100vw;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:18px;margin:auto;box-shadow:inset 0 0 0 1px #2a5661}
+dialog::backdrop{background:#020506cc}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:18px 18px 0 0}}
+form{padding:22px 20px 26px;display:grid;gap:14px}form h2{font-size:26px}
+form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+form input,form select,form textarea{width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#dp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;border:0;margin:0;padding:0}#dp legend{font-weight:600;font-size:15px;margin-bottom:4px}
+#dp button{min-height:44px;border-radius:10px;background:var(--tint);font-size:14px;font-weight:600;padding:0}#dp [aria-pressed=true]{background:var(--blue);color:#032025}
+.err{color:var(--red);font-weight:600}.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 10px 6px 20px;display:flex;align-items:center;gap:8px;z-index:9;width:max-content;max-width:calc(100vw - 32px);min-height:48px}
+#toast button{font-weight:700;min-height:44px;padding:0 12px;text-decoration:underline}
+</style>
+<div id="day" role="dialog" aria-modal="true" aria-label="Day details" tabindex="-1" hidden></div>
+<dialog id="dlg"></dialog><dialog id="mg" aria-label="Panel"></dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-auth-compat.js"></script>
+<script src="firebase-firestore-compat.js"></script>
+<script src="firebase-messaging-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TY={quiz:'Quiz',exam:'Exam',assignment:'Assignment due',notice:'Notice',holiday:'No classes'};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const at=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(k,n)=>{const d=at(k);d.setDate(d.getDate()+n);return key(d)};
+const okDay=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&key(at(k))===k;
+const mins=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return h*60+m};
+const tm=t=>{if(!t)return'';const m=mins(t),h=Math.floor(m/60);return(h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM')};
+const rich=s=>String(s).split(/(https?:\/\/\S+)/).map((x,i)=>i%2?`<a href="${esc(x)}" target="_blank" rel="noopener">${esc(x)}</a>`:esc(x)).join('');
+const dur=m=>[m>=60?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' ');
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const now=new Date();
+let Y=now.getFullYear(),M=now.getMonth(),open=null,edit=false,auth=null,fs=null,user=null,me=null,rooms=null,room=null,users=null,offs=[],bye='',state='wait',real={classes:[],items:[]},got={},draft=null,lastCell=null;
+const RN={cr:'CR',dcr:'DCR',student:'Student',owner:'Admin'},MAIL='@student.example.com';
+const boss=()=>me?.role==='owner',crew=()=>boss()||me?.role==='cr'||me?.role==='dcr';
+const ref=(col,id)=>fs.doc('rooms/'+room+'/'+col+'/'+id);
+const rn=id=>{const o=rooms?.find(x=>x.id===id);return o?o.dept+', '+o.batch:''};
+const quick=p=>Promise.race([p,new Promise((_,f)=>setTimeout(()=>f(new Error('slow')),12000))]);
+let did={};try{did=JSON.parse(localStorage.getItem('done')||'{}')}catch(e){}
+
+const T=key(now);
+const on=(n,...w)=>{let k=add(T,n);while(!w.includes(at(k).getDay()))k=add(k,1);return k};
+const EX={classes:[
+{id:'a',name:'Data Structure Lab',room:'Lab 2',teacher:'',days:[0,2],start:'09:00',end:'11:00'},
+{id:'b',name:'Electric Circuits',room:'Room 301',teacher:'',days:[0,1,3],start:'11:30',end:'12:45'},
+{id:'c',name:'Calculus',room:'Room 204',teacher:'',days:[1,3,4],start:'09:30',end:'10:45'},
+{id:'d',name:'Chemistry',room:'Room 105',teacher:'',days:[2,4],start:'13:30',end:'14:45'}],
+items:[{id:'1',type:'quiz',date:on(1,0,1,3),title:'Thevenin equivalents',course:'Electric Circuits',time:'11:30',note:'Bring a calculator.'},
+{id:'2',type:'assignment',date:on(3,0,2),title:'Linked list lab report',course:'Data Structure Lab',time:'23:59',note:'Print the cover page.'},
+{id:'3',type:'quiz',date:on(7,2,4),title:'Reaction rates',course:'Chemistry',time:'13:30',note:''},
+{id:'4',type:'assignment',date:on(10,1,3,4),title:'Integration problem set',course:'Calculus',time:'',note:''}]};
+const demo=()=>state==='ok'&&edit&&!real.classes.length&&!real.items.length;
+const plain=x=>String(x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+let mix={classes:[],items:[]};const D=()=>demo()?EX:mix;
+function blend(){mix={classes:[...real.classes],items:[...real.items]};
+ for(const[c,x]of Object.entries(ex)){if(!x.subjects.length)continue;const has=n=>x.subjects.some(s=>plain(s)===plain(n)),cl=x.classes.filter(k=>has(k.name)),ids=new Set(cl.map(k=>k.id));
+  mix.classes.push(...cl.map(k=>({...k,id:c+'/'+k.id,src:c})));
+  mix.items.push(...x.items.filter(i=>i.type==='holiday'||(i.type==='cancel'?ids.has(i.classId):has(i.course))).map(i=>({...i,id:c+'/'+i.id,src:c,classId:c+'/'+i.classId})))}}
+const srcTag=x=>x.src?` <span class="src">${esc(tagOf(x.src))}</span>`:'';
+const clash=(c,l)=>c.no?null:l.find(o=>o.id!==c.id&&!o.no&&(o.src||c.src)&&mins(o.start)<mins(c.end)&&mins(c.start)<mins(o.end));
+const clashTag=(c,l)=>{const o=clash(c,l);return o?`<span class="clash">Clashes with ${esc(o.name)}</span>`:''};
+const listOf=k=>D().items.filter(i=>i.date===k);
+const dayOf=k=>{const its=listOf(k),off=s=>its.some(i=>i.type==='holiday'&&(i.src||'')===(s||'')),hol=off(''),w=at(k).getDay();
+ const cls=D().classes.filter(c=>(c.days||[]).includes(w)).map(c=>({...c,no:off(c.src)||its.some(i=>i.type==='cancel'&&i.classId===c.id)})).sort((a,b)=>mins(a.start)-mins(b.start));
+ return{cls,its:its.filter(i=>i.type!=='cancel'&&!(i.src&&i.type==='holiday')),hol}};
+
+function month(){
+ $('mon').innerHTML=MN[M]+'<small>'+Y+'</small>';
+ $('wd').innerHTML=DN.map((d,i)=>`<span class="${i>4?'off':''}">${d.slice(0,3)}</span>`).join('');
+ const f=new Date(Y,M,1).getDay(),n=Math.ceil((f+new Date(Y,M+1,0).getDate())/7)*7,t=key(new Date());let h='';
+ for(let i=0;i<n;i++){const d=new Date(Y,M,1-f+i),k=key(d),{cls,its,hol}=dayOf(k),on=cls.filter(c=>!c.no);
+  const q=its.some(x=>x.type==='quiz'||x.type==='exam'),a=its.some(x=>x.type==='assignment');
+  const say=`${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}, ${on.length} classes${its.map(x=>', '+(TY[x.type]||'')+': '+x.title).join('')}`;
+  h+=`<button class="c${d.getMonth()!==M?' x':''}${d.getDay()>4||hol?' off':''}" data-day="${k}" aria-label="${esc(say)}"><span class="n${a?' h':''}${k===t?' now':''}"><b>${d.getDate()}</b>${q?'<svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="18.5" pathLength="100" stroke-dasharray="19 6" stroke-dashoffset="-3"/></svg>':''}</span>${its.slice(0,2).map(x=>`<span class="lb ${esc(x.type)}">${esc(x.title)}</span>`).join('')}<span class="d">${on.slice(0,5).map(()=>'<i></i>').join('')}</span></button>`}
+ $('grid').innerHTML=h;
+}
+function ups(){
+ const t=key(new Date()),l=D().items.filter(i=>i.date>=t&&['quiz','exam','assignment'].includes(i.type)).sort((a,b)=>a.date.localeCompare(b.date)||mins(a.time)-mins(b.time)).slice(0,6);
+ $('ups').innerHTML=l.map(i=>{const n=Math.round((at(i.date)-at(t))/864e5),d=at(i.date);
+ return`<button class="up ${esc(i.type)}${did[i.id]?' did':''}" data-day="${esc(i.date)}"><em>${n?n:'Now'}<small>${n?(n>1?'days left':'day left'):'today'}</small></em><span><strong>${esc(i.title)}${srcTag(i)}</strong>${i.note?`<span class="nt">${esc(i.note)}</span>`:''}<span class="soft">${TY[i.type]}${i.course?', '+esc(i.course):''}<br>${DN[d.getDay()].slice(0,3)} ${d.getDate()} ${MN[d.getMonth()].slice(0,3)}${i.time?', '+tm(i.time):''}</span></span></button>`}).join('')||`<p class="soft">${state==='wait'?'Loading…':'No quizzes or deadlines ahead.'}</p>`;
+}
+function week(){
+ const cs=D().classes,ed=edit&&!demo();
+ $('days').innerHTML=[0,1,2,3,4,5,6].filter(d=>d<5||cs.some(c=>(c.days||[]).includes(d))).map(d=>`<div><h3>${DN[d]}</h3>${cs.filter(c=>(c.days||[]).includes(d)).sort((a,b)=>mins(a.start)-mins(b.start)).map((c,_,l)=>{const tag=ed&&!c.src?'button':'div';return`<${tag} class="w" data-class="${esc(c.id)}"><strong>${esc(c.name)}${srcTag(c)}</strong>${clashTag(c,l)}<span class="soft">${tm(c.start)} to ${tm(c.end)}${c.room?'<br>'+esc(c.room):''}</span></${tag}>`}).join('')||'<p class="soft" style="padding:10px 0">No classes</p>'}</div>`).join('');
+}
+function note(){
+ const lost=Object.values(ex).flatMap(x=>x.got?x.subjects.filter(s=>!x.classes.some(c=>plain(c.name)===plain(s))):[]);
+ const m=state==='none'?(boss()?'Open CR zone and add your first batch to start.':''):state==='off'?'Couldn’t load the routine. Check your connection, then reload the page.':state==='slow'?'Still loading the routine. Check your connection.':state==='ok'&&!edit&&!real.classes.length&&!real.items.length?'No classes yet. Your CR will add the routine.':demo()?'This is an example routine. It disappears when you add your first class or date.':lost.length?lost.join(', ')+' is no longer in that batch’s routine. Open Add a subject to check.':'';
+ $('msg').textContent=m;$('note').hidden=!m;$('start').hidden=!demo();$('addC').hidden=$('addI').hidden=!edit||state!=='ok';
+}
+function day(){
+ if(!open)return;const k=open,d=at(k),{cls,its,hol}=dayOf(k),on=cls.filter(c=>!c.no),t=new Date(),nm=t.getHours()*60+t.getMinutes(),ed=edit&&!demo()&&state==='ok';
+ let e=null;const rows=cls.map(c=>{let g='';if(!c.no){if(e!==null&&mins(c.start)-e>=15)g=`<div class="gap">${dur(mins(c.start)-e)} free</div>`;e=Math.max(e??0,mins(c.end))}
+  const live=!c.no&&k===key(t)&&nm>=mins(c.start)&&nm<mins(c.end),own=its.length>=0&&listOf(k).find(i=>i.type==='cancel'&&i.classId===c.id);
+  return g+`<div class="k${c.no?' no':''}"><time>${tm(c.start)}<small>${tm(c.end)}</small></time><div><strong>${esc(c.name)}${srcTag(c)}</strong>${clashTag(c,cls)}<span>${[c.room,c.teacher].filter(Boolean).map(esc).join(', ')}</span>${live?`<div><span class="live">Now, ${dur(mins(c.end)-nm)} left</span></div>`:''}${c.no?'<div>Cancelled</div>':''}${ed&&!c.src?`<div>${own?`<button class="t" data-back="${esc(own.id)}">Restore class</button>`:c.no?'':`<button class="t" data-cancel="${esc(c.id)}">Cancel this day</button>`}<button class="t" data-class="${esc(c.id)}">Edit</button></div>`:''}</div></div>`}).join('');
+ const st=$('day').scrollTop;
+ $('day').innerHTML=`<header id="dh" class="band"><div class="row"><button class="b q" id="close">Calendar</button><span></span><button class="ar" data-go="-1" aria-label="Previous day">‹</button><button class="ar" data-go="1" aria-label="Next day">›</button></div><div class="big"><b>${d.getDate()}</b><div><h1>${DN[d.getDay()]}</h1><p>${MN[d.getMonth()]} ${d.getFullYear()}<br>${on.length?`${on.length} class${on.length>1?'es':''}, ${tm(on[0].start)} to ${tm(on.reduce((a,c)=>mins(c.end)>mins(a)?c.end:a,'00:00'))}`:'No classes'}</p></div></div></header>
+ <div id="scan"></div><div id="db" class="band"><section><h2>Due and notices</h2>${its.map(i=>`<div class="it ${esc(i.type)}"><div class="ty"><span>${TY[i.type]||'Notice'}</span>${i.time?' '+(i.type==='assignment'?'by ':'at ')+tm(i.time):''}</div><strong>${esc(i.title)}${srcTag(i)}</strong>${i.course?`<div class="soft">${esc(i.course)}</div>`:''}${i.note?`<p>${rich(i.note)}</p>`:''}${i.type==='assignment'?`<label><input type="checkbox" id="done-${esc(i.id)}" data-done="${esc(i.id)}"${did[i.id]?' checked':''}>I’ve finished this</label>`:''}${ed&&!i.src?`<button class="t" data-item="${esc(i.id)}">Edit</button>`:''}</div>`).join('')||'<p class="soft">Nothing due.</p>'}${edit&&state==='ok'?'<button class="b" id="addD" style="margin-top:18px">Add to this day</button>':''}</section>
+ <section class="cl"><h2>Classes</h2>${rows||`<p class="soft">${hol?'Holiday.':'No classes on this day.'}</p>`}</section></div>`;
+ $('day').scrollTop=st;
+}
+function hud(){
+ const n=new Date(),m=n.getHours()*60+n.getMinutes(),t=key(n),cl=dayOf(t).cls.filter(c=>!c.no),a=m/720*Math.PI;
+ $('ring').innerHTML='<circle cx="100" cy="100" r="86" stroke="#17353c" stroke-width="13"/><circle cx="100" cy="100" r="72" stroke="#3a7682" stroke-width="5" pathLength="288" stroke-dasharray="1 11" transform="rotate(-90 100 100)"/>'+cl.map(c=>`<circle class="seg${mins(c.end)<=m?' past':''}" cx="100" cy="100" r="86" pathLength="1440" stroke-dasharray="${Math.max(0,mins(c.end)-mins(c.start))} 1440" stroke-dashoffset="${-mins(c.start)}" transform="rotate(-90 100 100)"/>`).join('')+`<circle cx="${100+86*Math.sin(a)}" cy="${100-86*Math.cos(a)}" r="8" style="fill:var(--hi)" stroke="#05090b" stroke-width="3"/><text x="100" y="109" font-size="35" font-weight="650">${tm(n.getHours()+':'+n.getMinutes()).split(' ')[0]}</text><text x="100" y="131" font-size="16">${m<720?'AM':'PM'}</text>`;
+ let c=cl.find(c=>mins(c.end)>m),h;
+ if(state==='wait')h='<p class="soft">Loading your routine…</p>';
+ else if(c){const live=mins(c.start)<=m;h=`<p class="soft">${live?'In class now':'Next class today'}</p><h2>${esc(c.name)}</h2>${srcTag(c)}<p>${live?dur(mins(c.end)-m)+' left':'Starts in '+dur(mins(c.start)-m)}<br>${tm(c.start)}${c.room?', '+esc(c.room):''}</p>`}
+ else{let k=t,f;for(let i=1;i<15&&!f;i++){k=add(t,i);f=dayOf(k).cls.find(c=>!c.no)}
+  h=`<p class="soft">${cl.length?'Done for today':'No classes today'}</p>`+(f?`<h2>${esc(f.name)}</h2><p>${k===add(t,1)?'Tomorrow':DN[at(k).getDay()]}, ${tm(f.start)}</p>`:'')}
+ $('nx').innerHTML=h+'<p class="go">Open today</p>';
+}
+$('hud').onclick=()=>go(key(new Date()));
+function draw(){blend();$('addS').hidden=!me||boss();edit=crew()&&!!room;who();hud();month();ups();week();note();day()}
+
+function clip(){const r=lastCell&&document.querySelector(`#grid [data-day="${lastCell}"]`)?.getBoundingClientRect();
+ if(!r||r.bottom<0||r.top>innerHeight)return'inset(45% 45% 45% 45% round 20px)';
+ return`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 14px)`}
+function show(k){
+ const was=open;open=k;lastCell=k;const el=$('day');
+ const d=at(k);if(d.getMonth()!==M||d.getFullYear()!==Y){if(was||!document.querySelector(`#grid [data-day="${k}"]`)){Y=d.getFullYear();M=d.getMonth();month()}}
+ const c=clip();el.getAnimations().forEach(a=>a.cancel());el.hidden=false;day();el.scrollTop=0;$('main').inert=true;document.body.style.overflow='hidden';el.focus({preventScroll:true});
+ if(still.matches)return;
+ if(!was)el.animate([{clipPath:c},{clipPath:'inset(0 0 0 0 round 0)'}],{duration:430,easing:'cubic-bezier(.2,.8,.2,1)'}),$('scan').animate([{transform:'none',opacity:1},{transform:`translateY(${innerHeight}px)`,opacity:0}],{duration:650,delay:80,easing:'ease-out'});
+ const s=was?(k>was?40:-40):0;
+ for(const[q,w]of[['.big',60],['#db',130]])el.querySelector(q).animate([{opacity:0,transform:s?`translateX(${s}px)`:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:330,delay:was?0:w,easing:'ease-out',fill:'backwards'});
+}
+function hide(){
+ if(!open)return;const el=$('day'),k=open;open=null;$('main').inert=false;document.body.style.overflow='';
+ const end=()=>{if(!open){el.hidden=true;document.querySelector(`#grid [data-day="${k}"]`)?.focus({preventScroll:true})}};
+ if(still.matches)return end();
+ const a=el.animate([{clipPath:'inset(0 0 0 0 round 0)',opacity:1},{clipPath:clip(),opacity:.4}],{duration:300,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});a.onfinish=()=>{end();a.cancel()};
+}
+function route(){if($('main').hidden)return;const h=location.hash.slice(1),k=h.startsWith('day-')?h.slice(4):'';okDay(k)?k!==open&&show(k):hide()}
+const go=k=>{const h=k?'#day-'+k:'#calendar';if(location.hash!==h)location.hash=h;route()};
+
+let tt;function toast(s,undo){clearTimeout(tt);const e=$('toast');e.firstElementChild.textContent=s;e.lastElementChild.hidden=!undo;e.lastElementChild.onclick=()=>{e.hidden=true;undo()};e.hidden=false;tt=setTimeout(()=>e.hidden=true,6000)}
+const cname=id=>real.classes.find(c=>c.id===id)?.name||'a class';
+const label=(col,d)=>col==='classes'?'class '+d.name:(TY[d.type]||'item').toLowerCase()+' '+d.title+' ('+d.date+')';
+const log=(what,to=room)=>{if(to)fs.doc('rooms/'+to+'/log/'+nid()).set({at:Date.now(),uid:user.uid,by:me.name||me.roll,role:me.role,what}).catch(()=>{})};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function save(col,id,data){const had=real[col].some(x=>x.id===id);try{await quick(ref(col,id).set(data));log(data.type==='cancel'?'Cancelled '+cname(data.classId)+' on '+data.date:(had?'Edited ':'Added ')+label(col,data));tell(col==='items'?id:'');return true}catch(e){toast('Couldn’t save. Check your connection and try again.');return false}}
+async function del(col,id){const o=real[col].find(x=>x.id===id);if(!o)return;const{id:_,...data}=o;try{await quick(ref(col,id).delete());log(data.type==='cancel'?'Restored '+cname(data.classId)+' on '+data.date:'Deleted '+label(col,data));toast('Deleted',()=>save(col,id,data))}catch(e){toast('Couldn’t delete. Try again.')}}
+
+function form(kind,v,vals){
+ draft={kind,v};const f=$('dlg'),names=[...new Set(real.classes.map(c=>c.name))],dl=`<datalist id="cn">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`,g=vals||v;
+ const bt=`<p class="err" id="er" role="alert" hidden></p><div class="act"><button class="b" id="sv">Save</button><button class="b q" type="button" id="cx">Cancel</button>${v.id?'<button class="t r" type="button" id="rm">Delete</button>':''}</div>`;
+ f.innerHTML=kind==='classes'?`<form novalidate><h2>${v.id?'Edit class':'Add class'}</h2><label>Course name<input id="f-name" maxlength="60" list="cn" autocomplete="off" value="${esc(g.name)}"></label><fieldset id="dp"><legend>Days</legend>${DN.map((d,i)=>`<button type="button" data-d="${i}" aria-label="${d}" aria-pressed="${(g.days||[]).includes(i)}">${d.slice(0,3)}</button>`).join('')}</fieldset><div class="two"><label>Starts<input id="f-start" type="time" value="${esc(g.start||'09:00')}"></label><label>Ends<input id="f-end" type="time" value="${esc(g.end||'10:30')}"></label></div><div class="two"><label>Room<input id="f-room" maxlength="40" value="${esc(g.room)}"></label><label>Teacher<input id="f-teacher" maxlength="60" value="${esc(g.teacher)}"></label></div><p class="soft" style="font-size:15px">Different time on another day? Save this, then add the course again.</p>${bt}${dl}</form>`
+ :`<form novalidate><h2>${v.id?'Edit':'Add to calendar'}</h2><div class="two"><label>Type<select id="f-type">${Object.entries({quiz:'Quiz',assignment:'Assignment',exam:'Exam',notice:'Notice',holiday:'Holiday'}).map(([a,b])=>`<option value="${a}"${g.type===a?' selected':''}>${b}</option>`).join('')}</select></label><label>Date<input id="f-date" type="date" value="${esc(g.date)}"></label></div><label>Title<input id="f-title" maxlength="120" autocomplete="off" value="${esc(g.title)}"></label><div class="two"><label>Course<select id="f-course"><option value="">${names.length?'Whole class':'Add classes first'}</option>${[...new Set([...names,g.course].filter(Boolean))].map(n=>`<option${n===g.course?' selected':''}>${esc(n)}</option>`).join('')}</select></label><label>Time (optional)<input id="f-time" type="time" value="${esc(g.time)}"></label></div><label><span id="f_l"></span><textarea id="f-note" rows="6" maxlength="3000">${esc(g.note)}</textarea></label>${bt}${dl}</form>`;
+ if(!f.open)f.showModal();
+ if($('f-type')){const h=()=>{const a=$('f-type').value==='assignment';$('f_l').textContent=a?'Description':'Details (optional)';$('f-note').placeholder=a?'What to do, how to submit, marks, links':''};h();$('f-type').onchange=h}
+ const er=s=>{$('er').textContent=s;$('er').hidden=false};
+ f.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+ $('cx').onclick=()=>f.close();if(v.id)$('rm').onclick=()=>{f.close();del(kind,v.id)};
+ f.firstElementChild.onsubmit=async e=>{e.preventDefault();const x=read();
+  if(kind==='classes'){if(!x.name)return er('Enter the course name.');if(!x.days.length)return er('Pick at least one day.');if(!x.start||!x.end||mins(x.end)<=mins(x.start))return er('The end time must be after the start time.')}
+  else{if(!okDay(x.date))return er('Pick a date.');if(!x.title){if(x.type==='holiday')x.title='Holiday';else return er('Enter a title.')}if(!x.course&&real.classes.length&&['quiz','exam','assignment'].includes(x.type))return er('Choose the course.')}
+  $('sv').disabled=true;if(await save(kind,v.id||nid(),x)){if(kind==='classes'&&v.id)renamed(v.id,v.name,x.name);f.close();toast('Saved')}else if($('sv'))$('sv').disabled=false};
+}
+function read(){const o={};$('dlg').querySelectorAll('[id^=f-]').forEach(e=>o[e.id.slice(2)]=e.value.trim());if(draft?.kind==='classes')o.days=[...$('dlg').querySelectorAll('[aria-pressed=true]')].map(b=>+b.dataset.d);return o}
+$('dlg').addEventListener('close',()=>{draft=null});
+const newItem=k=>form('items',{type:'quiz',date:k||key(new Date())});
+
+$('prev').onclick=()=>{if(--M<0){M=11;Y--}month()};$('nxt').onclick=()=>{if(++M>11){M=0;Y++}month()};
+$('today').onclick=()=>{const d=new Date();Y=d.getFullYear();M=d.getMonth();month()};
+$('start').onclick=$('addC').onclick=()=>form('classes',{days:[]});$('addI').onclick=()=>newItem();$('addS').onclick=()=>subject();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.day)go(s.day);else if(b.id==='close')go(null);else if(s.go)go(add(open,+s.go));else if(b.id==='addD')newItem(open);
+ else if(s.class){const c=real.classes.find(x=>x.id===s.class);c&&form('classes',c)}
+ else if(s.item){const c=real.items.find(x=>x.id===s.item);c&&form('items',c)}
+ else if(s.cancel){const id=nid();save('items',id,{type:'cancel',date:open,classId:s.cancel,title:'Cancelled',course:cname(s.cancel)}).then(k=>k&&toast('Class cancelled for this day',()=>del('items',id)))}
+ else if(s.back){const o=real.items.find(x=>x.id===s.back);quick(ref('items',s.back).delete()).then(()=>log('Restored '+cname(o?.classId)+' on '+o?.date)).catch(()=>toast('Couldn’t restore. Try again.'))}
+ else if('out'in s)leave()});
+document.addEventListener('change',e=>{const i=e.target.dataset?.done;if(!i)return;e.target.checked?did[i]=1:delete did[i];try{localStorage.setItem('done',JSON.stringify(did))}catch(x){}ups();if(pushOn())pushDoc().update({done:Object.keys(did).slice(-200)}).catch(()=>{})});
+document.addEventListener('keydown',e=>{if(!open||$('dlg').open)return;if(e.key==='Escape')go(null);if(e.target.matches('input'))return;if(e.key==='ArrowLeft')go(add(open,-1));if(e.key==='ArrowRight')go(add(open,1))});
+addEventListener('hashchange',route);setInterval(()=>{hud();ups();day()},60000);
+
+const err=(i,t)=>{const e=$(i);if(e){e.textContent=t||'';e.hidden=!t}};
+const why=e=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong password.','auth/user-not-found':'Wrong email or password.','auth/invalid-email':'Enter a valid email.','auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/weak-password':'Use at least 6 characters for the password.','auth/operation-not-allowed':'Email/Password sign-in is off in Firebase. Turn it on under Authentication.','permission-denied':'Firebase refused this. Check that the rules are published.'}[e?.code]||'Couldn’t connect. Check your internet and try again.');
+const isId=x=>/^\d{6,12}$/.test(x);
+const opts=(v,none)=>`<option value="">${none}</option>`+(rooms||[]).map(o=>`<option value="${esc(o.id)}"${o.id===v?' selected':''}>${esc(rn(o.id))}</option>`).join('');
+
+function view(v,msg){
+ for(const i of['load','gate','first','main'])$(i).hidden=i!==v;
+ if(v!=='main'){for(const d of['dlg','mg'])if($(d).open)$(d).close();if(open){open=null;$('day').hidden=true;$('main').inert=false;document.body.style.overflow=''}}
+ if(v==='load'){$('lm').textContent=msg||'Loading…';$('lo').hidden=!msg||!user}
+ if(v==='gate')err('ge',msg);
+}
+const bell=()=>asks()?` <span class="bell">${asks()}</span>`:'';
+function who(){
+ if(!me)return;const p=boss()?`<label style="flex:1 1 170px"><select id="rs" aria-label="Class" style="min-height:44px;width:100%;padding:6px 10px;border:1px solid #2a5661;border-radius:10px;background:var(--bg)">${rooms?.length?rooms.map(o=>`<option value="${esc(o.id)}"${o.id===room?' selected':''}>${esc(rn(o.id))}</option>`).join(''):'<option>No batches yet</option>'}</select></label>`:`<p><strong>${esc(me.name)}</strong>${me.role==='student'?'':', '+RN[me.role]}<br><span class="soft">${esc(rn(me.classId))}</span></p>`;
+ $('me').innerHTML=p+(boss()?'<button class="t" id="pz">CR zone'+bell()+'</button>':(crew()?'<button class="t" id="pl">Class list'+bell()+'</button>':'')+'<button class="t" id="pp">Profile</button>')+'<button class="t" data-out>Log out</button>';
+ if($('rs'))$('rs').onchange=e=>{try{localStorage.setItem('room',e.target.value)}catch(x){}enter(e.target.value)};
+ if($('pz'))$('pz').onclick=zone;if($('pl'))$('pl').onclick=list;if($('pp'))$('pp').onclick=()=>{const f=$('mg');f.innerHTML='<div class="hd"><h2>Profile</h2><button class="b q" data-x>Close</button></div><div id="pf"></div>';shut(f);prof('pf',false)};
+}
+const shut=(f,after)=>{f.querySelector('[data-x]').onclick=()=>f.close();f.onclose=after||null;if(!f.open)f.showModal();f.scrollTop=0};
+
+let roomOff=[];
+function enter(id){
+ if(id===room&&state!=='off')return;roomOff.forEach(f=>f());roomOff=[];real={classes:[],items:[]};got={};room=id||null;state=room?'wait':'none';
+ if(!room)return draw();
+ const mineRoom=room,slow=setTimeout(()=>{if(state==='wait'&&room===mineRoom){state='slow';draw()}},10000);
+ for(const c of['classes','items'])roomOff.push(fs.collection('rooms/'+room+'/'+c).onSnapshot(s=>{
+  real[c]=s.docs.map(x=>({...x.data(),id:x.id}));if(!s.metadata.fromCache||s.docs.length)got[c]=1;
+  if(got.classes&&got.items){clearTimeout(slow);state='ok'}draw();if(c==='classes'&&got.classes&&!s.metadata.fromCache&&!s.metadata.hasPendingWrites)syncNames()
+ },()=>{clearTimeout(slow);state='off';draw()}));
+ here=[];if(crew())roomOff.push(fs.collection('rooms/'+room+'/guests').onSnapshot(s=>{here=s.docs.map(x=>({...x.data(),id:x.id}));who();guests()},()=>{}));
+ draw();
+}
+function ready(){if(!me||boss())return;pushCard();if(KEY&&pushOn()&&'Notification'in window&&Notification.permission==='granted')pushSave().catch(()=>{})}
+function settle(){
+ if(!me||!rooms)return;if(!boss())extras();
+ if(boss()){let w=null;try{w=localStorage.getItem('room')}catch(e){}const id=rooms.some(o=>o.id===room)?room:rooms.some(o=>o.id===w)?w:rooms[0]?.id;const was=$('main').hidden;view('main');enter(id);draw();if(was)route();return}
+ if(me.blocked)return view('load','This ID is blocked. Talk to your CR if this is a mistake.');
+ if(!me.name||!rooms.some(o=>o.id===me.classId)){if($('first').hidden){view('first');prof('ff',true)}return}
+ const was=$('main').hidden;view('main');enter(me.classId);draw();if(was){ready();scrollTo(0,0);route()}
+}
+async function leave(t){bye=t||'';if(location.hash)location.hash='#calendar';if(!t&&pushOn())await Promise.race([pushOff(),new Promise(f=>setTimeout(f,3000))]).catch(()=>{});try{localStorage.removeItem('push')}catch(e){}auth.signOut()}
+
+const BATCHES=Array.from({length:11},(_,i)=>'Batch '+(34-i));
+const batchList=(v,off)=>`<option value="">Choose batch</option>`+[...new Set([...BATCHES,v].filter(Boolean))].map(b=>`<option${b===v?' selected':''}>${esc(b)}</option>`).join('');
+const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const codeKey=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const codeShow=k=>k&&k.length>5?k.slice(0,-5)+'-'+k.slice(-5):k||'';
+const makeCode=o=>{const w=o.dept.toUpperCase().replace(/[^A-Z0-9 ]/g,' ').split(' ').filter(x=>x&&!['OF','AND','THE','DEPARTMENT','DEPT'].includes(x)),h=(w.length>1?w.map(x=>x[0]).join(''):w[0]||'CLASS').slice(0,5);return h+[...crypto.getRandomValues(new Uint8Array(5))].map(n=>ALPHA[n%ALPHA.length]).join('')};
+async function findCode(v){const k=codeKey(v);if(k.length<6)return null;const s=await quick(fs.doc('codes/'+k).get());return s.exists?{k,c:s.data().classId}:null}
+function setCode(o,old){const k=makeCode(o),b=fs.batch();if(old)b.delete(fs.doc('codes/'+old));b.set(fs.doc('codes/'+k),{classId:o.id});b.set(fs.doc('rooms/'+o.id+'/private/code'),{code:k});return quick(b.commit()).then(()=>k)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Code copied')}catch(e){toast('Code: '+t)}}
+
+function prof(box,first){
+ const lock=me.role!=='student',has=rooms.some(o=>o.id===me.classId);
+ document.querySelectorAll('#ff,#pf').forEach(e=>e.innerHTML='');
+ $(box).innerHTML=`<form id="p-f" novalidate><label>Student ID<input value="${esc(me.roll)}" disabled></label><label>Full name<input id="p-name" maxlength="60" autocomplete="name" value="${esc(me.name)}"></label>${has?`<label>Department<input value="${esc(rooms.find(o=>o.id===me.classId).dept)}" disabled></label>`:''}${lock?`<p class="soft">A ${RN[me.role]} can’t change batch here.</p>`:`<label>${has?'New batch code (only to change batch)':'Batch code'}<input id="p-code" class="cd" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="CSE-XXXXX"></label><p class="soft" id="p-ok" role="status">${has?'':'Ask your CR for the code. Your batch fills in by itself.'}</p>`}<label>Batch<select id="p-batch"${lock?' disabled':''}>${batchList(has?rooms.find(o=>o.id===me.classId).batch:'')}</select></label><label>Gender (optional)<select id="p-gen"><option value="">Not set</option>${['Male','Female','Other'].map(g=>`<option${me.gender===g?' selected':''}>${g}</option>`).join('')}</select></label><p class="err" id="p-e" role="alert" hidden></p><div class="act"><button class="b">${has?'Save profile':'Join batch'}</button></div></form>`;
+ let pt;if($('p-code'))$('p-code').oninput=()=>{clearTimeout(pt);err('p-e');const v=$('p-code').value;$('p-ok').textContent='';$('p-batch').value=has?rooms.find(o=>o.id===me.classId).batch:'';$('p-ok').className='soft';if(codeKey(v).length<7)return;
+  pt=setTimeout(async()=>{try{const f=await findCode(v);if($('p-code')?.value!==v)return;const o=f&&rooms.find(x=>x.id===f.c);if(o){$('p-batch').value=o.batch;$('p-ok').textContent=rn(o.id);$('p-ok').className='got'}else $('p-ok').textContent='No batch has this code yet. Check it with your CR.'}catch(e){}},350)};
+ $('p-f').onsubmit=async e=>{e.preventDefault();const d={name:$('p-name').value.trim(),gender:$('p-gen').value},v=$('p-code')?.value.trim(),b=e.target.querySelector('.b');
+  if(!d.name)return err('p-e','Enter your name.');const bt=$('p-batch').value,cur=has?rooms.find(o=>o.id===me.classId).batch:'';
+  if(!lock){if(!v&&!bt)return err('p-e','Enter your batch code.');if(!v&&bt!==cur)return err('p-e','Enter the code for '+bt+'.')}
+  err('p-e');b.disabled=true;try{
+   if(v){const f=await findCode(v);if(!f||!rooms.some(o=>o.id===f.c))return err('p-e','That code didn’t work. Check it with your CR.');const o=rooms.find(k=>k.id===f.c);if(bt&&bt!==cur&&o.batch!==bt)return err('p-e','That code is for '+o.batch+', not '+bt+'. Check your batch or the code.');d.classId=f.c;d.code=f.k}
+   await quick(fs.doc('users/'+me.roll).update(d));if(!first){$('mg').close();toast('Profile saved')}}catch(x){err('p-e',why(x))}finally{b.disabled=false}};
+}
+
+const KEY=typeof vapidKey==='string'?vapidKey:'';
+const apple=/iPhone|iPad|iPod/.test(navigator.userAgent),alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const pushOn=()=>{try{return !!me&&localStorage.getItem('push')===me.roll}catch(e){return false}};
+let pushMsg='';
+async function pushToken(){const g=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;return firebase.messaging().getToken({vapidKey:KEY,serviceWorkerRegistration:g})}
+const pushDoc=()=>fs.doc('push/'+me.roll);
+async function pushSave(){const t=await pushToken(),s=await pushDoc().get(),old=s.exists?s.data().tokens||[]:[];
+ const tokens=[...old.filter(x=>x!==t),t].slice(-5);if(!s.exists||old.at(-1)!==t)await quick(pushDoc().set({tokens,done:Object.keys(did).slice(-200)}))}
+async function pushOff(){const t=await pushToken(),s=await pushDoc().get();if(s.exists)await pushDoc().update({tokens:(s.data().tokens||[]).filter(x=>x!==t)});await firebase.messaging().deleteToken().catch(()=>{});localStorage.removeItem('push')}
+function pushCard(){
+ const e=$('pn');if(!e)return;const can='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+ if(!me||boss()||!KEY||(!can&&!apple)){e.hidden=true;return}
+ e.hidden=false;const on=can&&pushOn()&&Notification.permission==='granted';
+ let h;
+ if(!can||(apple&&!alone))h='<p>To get notifications on iPhone, tap Share in Safari, choose Add to Home Screen, then open Routine from there.</p>';
+ else if(Notification.permission==='denied')h='<p>Notifications are blocked. Allow them for this site in your browser settings, then reload.</p>';
+ else h=on?'<p>Notifications are on for this phone.</p><button class="t" id="pb">Turn off</button>':'<p>Get told about new quizzes, assignments and cancelled classes.</p><button class="b" id="pb">Turn on notifications</button>';
+ e.innerHTML='<h2>Notifications</h2>'+h+(pushMsg?`<p class="err" role="alert">${esc(pushMsg)}</p>`:'');
+ const b=$('pb');if(b)b.onclick=async()=>{b.disabled=true;pushMsg='';try{if(on)await pushOff();else if(await Notification.requestPermission()==='granted'){await pushSave();localStorage.setItem('push',me.roll);toast('Notifications are on')}}catch(x){pushMsg='That didn’t work. Check your internet and try again.'}pushCard()};
+}
+async function tell(itemId,more){
+ if(!KEY||!user||(!room&&!more))return;try{const t=await user.getIdToken();await fetch('/.netlify/functions/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(more||{classId:room,itemId})})}catch(e){}
+}
+let ex={},exOff={};
+const tagOf=c=>{const o=rooms?.find(x=>x.id===c);return o?o.batch:'Other class'};
+function drop(c){(exOff[c]||[]).forEach(f=>f());delete exOff[c];delete ex[c]}
+function extras(){
+ const want=(me?.extra||[]).filter(c=>c!==me.classId&&rooms.some(o=>o.id===c));
+ for(const c of Object.keys(exOff))if(!want.includes(c))drop(c);
+ for(const c of want)if(!exOff[c]){const x=ex[c]={subjects:[],want:[],no:[],classes:[],items:[],got:0,sub:{}},off=exOff[c]=[],base='rooms/'+c+'/';
+  const mixup=()=>{if(ex[c]!==x)return;const l=Object.values(x.sub);x.classes=l.flatMap(p=>p.classes||[]);x.items=l.flatMap(p=>p.items||[]);x.got=x.subjects.every(s=>x.sub[s]?.classes);draw();pick()};
+  const watch=(k,q)=>{const p=x.sub[k]={off:[]};for(const[n,f,v]of q)p.off.push(fs.collection(base+n).where(f,'==',v).onSnapshot(s=>{if(x.sub[k]!==p)return;p[n]=s.docs.map(d=>({...d.data(),id:d.id}));mixup()},()=>{p[n]=[];mixup()}));off.push(()=>p.off.forEach(f=>f()))};
+  off.push(fs.doc(base+'guests/'+me.roll).onSnapshot(s=>{const g=s.exists?s.data():{};x.on=s.exists;x.subjects=g.subjects||[];x.want=g.want||[];x.no=g.no||[];
+   for(const k of Object.keys(x.sub))if(k!=='*'&&!x.subjects.includes(k)){x.sub[k].off.forEach(f=>f());delete x.sub[k]}
+   for(const k of x.subjects)if(!x.sub[k])watch(k,[['classes','name',k],['items','course',k]]);
+   if(x.subjects.length&&!x.sub['*'])watch('*',[['items','type','holiday']]);mixup()},()=>{x.on=false;x.subjects=[];mixup()}))}
+}
+function pick(){
+ const l=$('x-l');if(!l)return;const ids=Object.keys(ex).filter(c=>ex[c].on),line=(c,n,t,k)=>`<li class="p ask"><span><strong>${esc(n)}</strong><span class="${k}">${t}</span></span><button class="t r" data-xr="${esc(c)}" data-n="${esc(n)}">${k==='wt'?'Cancel':'Remove'}</button></li>`;
+ l.innerHTML=ids.length?'<h3>Your subjects</h3>'+ids.map(c=>{const x=ex[c];return`<p class="soft" style="margin-top:14px">${esc(rn(c))}</p><ul>${x.subjects.map(n=>line(c,n,'Approved','ok')).join('')}${x.want.map(n=>line(c,n,'Waiting for the '+esc(tagOf(c))+' CR','wt')).join('')}${x.no.map(n=>line(c,n,'Not approved','clash')).join('')}</ul>`}).join(''):'';
+ l.querySelectorAll('[data-xr]').forEach(b=>b.onclick=async()=>{const c=b.dataset.xr,x=ex[c],f=a=>a.filter(n=>n!==b.dataset.n),d={subjects:f(x.subjects),want:f(x.want),no:f(x.no)};b.disabled=true;
+  try{if(d.subjects.length||d.want.length||d.no.length)await quick(fs.doc('rooms/'+c+'/guests/'+me.roll).update(d));else await away(c);toast('Removed')}catch(e){b.disabled=false;toast('Couldn’t remove. Try again.')}});
+}
+const away=c=>{const b=fs.batch();b.delete(fs.doc('rooms/'+c+'/guests/'+me.roll));b.update(fs.doc('users/'+me.roll),{extra:(me.extra||[]).filter(x=>x!==c)});return quick(b.commit())};
+function subject(){
+ const f=$('mg');let c='',code='';
+ f.innerHTML=`<div class="hd"><h2>Add a subject</h2><button class="b q" data-x>Done</button></div><p class="soft">Taking a subject with another batch? Enter that batch’s code and choose the subject. Their CR has to approve it before you can see it.</p><form id="x-f" novalidate><label>Batch code<input id="x-c" class="cd" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="CSE-XXXXX"></label><div id="x-n"></div><p class="err" id="x-e" role="alert" hidden></p><div class="act"><button class="b" id="x-b">Find subjects</button></div></form><div id="x-l" style="margin-top:26px"></div>`;
+ shut(f);pick();
+ const fresh=()=>{c=code='';if($('x-n')){$('x-n').innerHTML='';$('x-b').textContent='Find subjects';$('x-b').hidden=false}};
+ $('x-c').oninput=()=>{err('x-e');if(c)fresh()};
+ $('x-f').onsubmit=async e=>{e.preventDefault();const b=$('x-b');err('x-e');
+  if(!c){if(!$('x-c').value.trim())return err('x-e','Enter the batch code.');b.disabled=true;
+   try{const g=await findCode($('x-c').value);if(!g||!rooms.some(o=>o.id===g.c))return err('x-e','That code didn’t work. Check it with that batch’s CR.');if(g.c===me.classId)return err('x-e','That’s your own batch. Its subjects are already here.');
+    const n=await quick(fs.doc('names/'+g.c).get()),x=ex[g.c]||{},all=n.exists?n.data().list||[]:[],a=all.filter(k=>![...(x.subjects||[]),...(x.want||[])].includes(k));if(!$('x-n'))return;c=g.c;code=g.k;
+    $('x-n').innerHTML=`<p style="font-weight:600">${esc(rn(c))}</p>`+(a.map(k=>`<label class="ck"><input type="checkbox" value="${esc(k)}"><span>${esc(k)}</span></label>`).join('')||`<p class="soft">${all.length?'You already asked for every subject here.':'This batch has no subjects yet.'}</p>`);b.textContent='Send request';b.hidden=!a.length
+   }catch(z){err('x-e',why(z))}finally{b.disabled=false}return}
+  const k=[...$('x-n').querySelectorAll(':checked')].map(i=>i.value);if(!k.length)return err('x-e','Tick at least one subject.');
+  const x=ex[c]?.on?ex[c]:null;if(!x&&(me.extra||[]).length>=8)return err('x-e','You can ask up to 8 batches.');b.disabled=true;
+  try{const g=fs.doc('rooms/'+c+'/guests/'+me.roll);if(x)await quick(g.update({want:[...new Set([...x.want,...k])],no:x.no.filter(n=>!k.includes(n))}));
+   else{const w=fs.batch();w.set(g,{name:me.name,from:me.classId,want:k,subjects:[],no:[],code});w.update(fs.doc('users/'+me.roll),{extra:[...new Set([...(me.extra||[]),c])]});await quick(w.commit())}
+   tell('',{classId:c,kind:'ask'});toast('Request sent to the CR of '+tagOf(c));if($('x-c'))$('x-c').value='';fresh()
+  }catch(z){err('x-e',why(z))}finally{b.disabled=false}};
+}
+
+let here=[],nameSig='';
+const asks=()=>here.reduce((n,g)=>n+(g.want||[]).length,0);
+function guests(){
+ const a=$('g-a'),t=$('g-t');if(a){const l=here.filter(g=>g.want?.length);
+  a.innerHTML=l.map(g=>g.want.map(n=>`<li class="p ask"><span><strong>${esc(n)}</strong><span class="soft">${esc(g.name)}, ${esc(g.id)}<br>${esc(rn(g.from))}</span></span><span class="act"><button class="b" data-ok="${esc(g.id)}" data-n="${esc(n)}">Approve</button><button class="t r" data-no="${esc(g.id)}" data-n="${esc(n)}">Decline</button></span></li>`).join('')).join('')||'<li class="p soft">No requests right now.</li>'}
+ if(t){const l=here.filter(g=>g.subjects?.length);t.parentNode.hidden=!l.length;t.innerHTML=l.map(g=>g.subjects.map(n=>`<li class="p ask"><span><strong>${esc(g.name)}</strong><span class="soft">${esc(g.id)}, ${esc(rn(g.from))}<br>${esc(n)}</span></span><button class="t r" data-no="${esc(g.id)}" data-n="${esc(n)}">Remove</button></li>`).join('')).join('')}
+ for(const e of[a,t])e?.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{const yes='ok'in b.dataset,id=b.dataset.ok||b.dataset.no,n=b.dataset.n,g=here.find(x=>x.id===id),c=room,f=x=>(x||[]).filter(k=>k!==n);if(!g)return;b.disabled=true;
+  try{await quick(fs.doc('rooms/'+c+'/guests/'+id).update({want:f(g.want),subjects:yes?[...f(g.subjects),n]:f(g.subjects),no:yes?f(g.no):[...f(g.no),n]}));log((yes?'Approved ':'Removed or declined ')+g.name+' for '+n);tell('',{classId:c,kind:'answer',guest:id});toast(yes?'Approved':'Done')}catch(x){b.disabled=false;toast(why(x))}});
+}
+const askHtml='<section><h3>Subject requests</h3><p class="soft">Students from other batches who want to follow one of your subjects.</p><ul id="g-a"></ul></section><section hidden><h3>Following a subject here</h3><ul id="g-t"></ul></section>';
+async function syncNames(){
+ if(!crew()||!room)return;const c=room,list=[...new Set(real.classes.map(k=>k.name))].sort(),sig=c+JSON.stringify(list);if(sig===nameSig)return;nameSig=sig;
+ try{const s=await fs.doc('names/'+c).get();if(!s.exists||JSON.stringify(s.data().list)!==JSON.stringify(list))await fs.doc('names/'+c).set({list})}catch(e){nameSig=''}
+}
+async function renamed(id,old,now){
+ if(!old||old===now||real.classes.some(c=>c.id!==id&&c.name===old))return;const b=fs.batch(),c=room,sw=a=>(a||[]).map(n=>n===old?now:n);let n=0;
+ for(const i of real.items)if(i.course===old){b.update(ref('items',i.id),{course:now});n++}
+ for(const g of here)if([...(g.want||[]),...(g.subjects||[]),...(g.no||[])].includes(old)){b.update(fs.doc('rooms/'+c+'/guests/'+g.id),{want:sw(g.want),subjects:sw(g.subjects),no:sw(g.no)});n++}
+ if(n)await quick(b.commit()).catch(()=>toast('Couldn’t rename the course everywhere. Check its quizzes.'))
+}
+
+const row=u=>`<strong>${esc(u.name||'No name yet')}</strong><span class="soft">${esc(u.id)}${u.classId?', '+esc(rn(u.classId)):', no class yet'}</span>`;
+const tag=u=>u.blocked?'<span class="tag no">Blocked</span>':u.role==='student'?'':`<span class="tag ${u.role}">${RN[u.role]}</span>`;
+const order=l=>l.sort((a,b)=>(a.role==='student')-(b.role==='student')||(a.name||'~').localeCompare(b.name||'~'));
+function history(){
+ const h=$('m-log');if(!h)return;if(!room){h.innerHTML='<li class="p soft">No batches yet.</li>';return}
+ fs.collection('rooms/'+room+'/log').orderBy('at','desc').limit(20).get().then(s=>{h.innerHTML=s.docs.map(x=>x.data()).map(x=>{const t=new Date(x.at);return`<li class="p">${esc(x.what)}<br><span class="soft">${esc(x.by)}, ${esc(RN[x.role]||'')}, ${t.getDate()} ${MN[t.getMonth()]?.slice(0,3)} ${tm(t.getHours()+':'+t.getMinutes())}</span></li>`}).join('')||'<li class="p soft">No changes yet.</li>'}).catch(()=>{h.innerHTML='<li class="p soft">Couldn’t load the changes.</li>'});
+}
+function list(){
+ const f=$('mg');f.innerHTML='<div class="hd"><h2>Class list</h2><button class="b q" data-x>Close</button></div>'+askHtml+'<section><h3>Batch code</h3><div id="l-c"><p class="soft">Loading…</p></div></section><section><h3 id="l-n">Students</h3><ul id="l-u"><li class="p soft">Loading…</li></ul></section><section><h3>Recent changes</h3><ul id="m-log"><li class="p soft">Loading…</li></ul></section>';
+ const off=fs.collection('users').where('classId','==',me.classId).onSnapshot(s=>{const l=order(s.docs.map(x=>({...x.data(),id:x.id})));$('l-n').textContent=l.length+' student'+(l.length===1?'':'s');$('l-u').innerHTML=l.map(u=>`<li><div class="u"><span>${row(u)}</span>${tag(u)}</div></li>`).join('')},()=>{$('l-u').innerHTML='<li class="p soft">Couldn’t load the list.</li>'});
+ shut(f,off);history();guests();codeBox('l-c',me.classId);
+}
+
+async function codeBox(box,c){
+ const o=rooms.find(x=>x.id===c);let k='';try{const s=await quick(fs.doc('rooms/'+c+'/private/code').get());k=s.exists?s.data().code:''}catch(e){if($(box))$(box).innerHTML='<p class="soft">Couldn’t load the code.</p>';return}
+ const put=()=>{const e=$(box);if(!e)return;e.innerHTML=k?`<div class="code">${esc(codeShow(k))}</div><div class="act"><button class="b q">Copy</button><button class="t">New code</button></div><p class="soft" hidden>The old code will stop working. Students already in the batch stay in.</p>`:'<button class="t" style="padding-left:0">Create code</button>';
+  const cp=e.querySelector('.b'),nw=e.querySelector('.t');if(cp)cp.onclick=()=>copy(codeShow(k));
+  nw.onclick=async()=>{const p=e.querySelector('p');if(k&&p.hidden){p.hidden=false;nw.textContent='Replace the code';return}nw.disabled=true;try{k=await setCode(o,k);log('Made a new batch code',c);put()}catch(x){nw.disabled=false;toast(why(x))}}};put();
+}
+let at1=null;
+function zone(){
+ const f=$('mg');at1=null;users=null;
+ f.innerHTML=`<div class="hd"><h2>CR zone</h2><button class="b q" data-x>Close</button></div>${askHtml}
+ <section><h3 id="u-n">Users</h3><p class="soft">Everyone who logs in shows up here. Tap a name to give or remove CR access.</p><input id="u-find" type="search" placeholder="Search name or Student ID" aria-label="Search users"><ul id="u-l"><li class="p soft">Loading…</li></ul>
+ <form id="u-add" novalidate><label>Add someone who hasn’t logged in yet<input id="a-id" inputmode="numeric" maxlength="12" placeholder="Student ID"></label><label>Class<select id="a-room">${opts(room,'Choose a class')}</select></label><p class="err" id="a-e" role="alert" hidden></p><div class="act"><button class="b q">Add user</button></div></form></section>
+ <section><h3>Batches</h3><ul id="s-l"></ul><form id="s-add" novalidate><label>Department<input id="s-d" maxlength="40" placeholder="CSE"></label><label>Batch<select id="s-b">${batchList('')}</select></label><p class="err" id="s-e" role="alert" hidden></p><div class="act"><button class="b">Add batch</button></div></form></section>
+ <section><h3>Recent changes</h3><p class="soft">${esc(rn(room))}</p><ul id="m-log"><li class="p soft">Loading…</li></ul></section>`;
+ const off=fs.collection('users').onSnapshot(s=>{users=s.docs.map(x=>({...x.data(),id:x.id}));people();secs()},e=>{$('u-l').innerHTML=`<li class="p err">${esc(why(e))}</li>`});
+ shut(f,()=>{off();users=null});history();secs();guests();
+ $('u-find').oninput=people;
+ $('u-add').onsubmit=async e=>{e.preventDefault();const id=$('a-id').value.trim(),c=$('a-room').value;err('a-e');
+  if(!isId(id))return err('a-e','Enter the Student ID, numbers only.');if(!users)return err('a-e','Wait for the list to load.');if(users.some(u=>u.id===id))return err('a-e','This ID is already in the list.');if(!c)return err('a-e','Choose a class.');
+  try{await quick(fs.doc('users/'+id).set({name:'',classId:c,gender:'',role:'student',blocked:false,staffUid:'',code:'',extra:[],at:Date.now()}));$('a-id').value='';at1=id;$('u-find').value=id;people();toast('User added')}catch(x){err('a-e',why(x))}};
+ $('s-add').onsubmit=async e=>{e.preventDefault();const o={dept:$('s-d').value.trim(),batch:$('s-b').value.trim()};err('s-e');
+  if(!o.dept||!o.batch)return err('s-e','Enter the department and choose the batch.');
+  const id=[o.dept,o.batch].join('-').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  if(!id)return err('s-e','Use English letters or numbers.');if(rooms.some(x=>x.id===id))return err('s-e','That batch already exists.');
+  try{await quick(fs.doc('rooms/'+id).set(o));await setCode({...o,id});secs();for(const i of['s-d','s-b'])$(i).value='';toast('Batch added')}catch(x){err('s-e',why(x))}};
+}
+function secs(){
+ if(!$('s-l'))return;$('s-l').innerHTML=rooms.map(o=>{const n=users?.filter(u=>u.classId===o.id).length;return`<li><div class="u"><span><strong>${esc(rn(o.id))}</strong><span class="soft">${users?n+' user'+(n===1?'':'s'):''}</span></span><span class="act"><button class="t" data-cd="${esc(o.id)}">Code</button>${users&&!n?`<button class="t r" data-rm="${esc(o.id)}">Delete</button>`:''}</span></div><div id="cb-${esc(o.id)}" class="cb"></div></li>`}).join('')||'<li class="p soft">Add your first batch below.</li>';
+ $('s-l').querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{const i='cb-'+b.dataset.cd;if($(i).innerHTML)$(i).innerHTML='';else codeBox(i,b.dataset.cd)});
+ $('s-l').querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const o=rooms.find(x=>x.id===b.dataset.rm),{id,...d}=o;try{const p=await quick(fs.doc('rooms/'+id+'/private/code').get()),w=fs.batch();if(p.exists){w.delete(fs.doc('codes/'+p.data().code));w.delete(fs.doc('rooms/'+id+'/private/code'))}w.delete(fs.doc('names/'+id));w.delete(fs.doc('rooms/'+id));await quick(w.commit());toast('Batch deleted',()=>fs.doc('rooms/'+id).set(d).then(()=>setCode(o)))}catch(x){toast(why(x))}});
+ const a=$('a-room');if(a){const v=a.value||room;a.innerHTML=opts(v,'Choose a class')}
+}
+function people(){
+ const box=$('u-l');if(!box||!users)return;const q=$('u-find').value.trim().toLowerCase(),l=order(users.filter(u=>!q||u.id.includes(q)||(u.name||'').toLowerCase().includes(q)));
+ const keep=$('e-f')&&{r:$('e-role').value,c:$('e-room').value,p:$('e-pass').value,u:at1};
+ $('u-n').textContent=users.length+' user'+(users.length===1?'':'s');
+ box.innerHTML=l.slice(0,100).map(u=>`<li><button class="u" data-u="${esc(u.id)}" aria-expanded="${u.id===at1}"><span>${row(u)}</span>${tag(u)}</button>${u.id===at1?card(u):''}</li>`).join('')+(l.length>100?'<li class="p soft">Showing the first 100. Search to find others.</li>':'')||`<li class="p soft">${q?'No match.':'Nobody has logged in yet.'}</li>`;
+ box.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{at1=at1===b.dataset.u?null:b.dataset.u;people()});
+ const u=l.find(x=>x.id===at1);if(!u||!$('e-f'))return;
+ if(keep?.u===at1){$('e-role').value=keep.r;$('e-room').value=keep.c;$('e-pass').value=keep.p}
+ const tune=()=>{const s=$('e-role').value;$('e-pw').hidden=s==='student';$('e-pl').textContent=u.role==='student'?'Password for this '+RN[s]:'New password (leave empty to keep the old one)'};
+ tune();$('e-role').onchange=tune;
+ $('e-f').onsubmit=e=>{e.preventDefault();grant(u,$('e-role').value,$('e-room').value,$('e-pass').value,e.target.querySelector('.b'))};
+ $('e-block').onclick=async()=>{const b=fs.batch();b.update(fs.doc('users/'+u.id),u.blocked?{blocked:false}:{blocked:true,role:'student',staffUid:''});if(!u.blocked)b.delete(fs.doc('logins/'+u.id));try{await quick(b.commit());at1=null;people();toast(u.blocked?'Unblocked':'Blocked')}catch(x){err('e-e',why(x))}};
+}
+const card=u=>`<form id="e-f" novalidate>${u.gender?`<p class="soft">Gender: ${esc(u.gender)}</p>`:''}<div class="two"><label>Access<select id="e-role">${['student','cr','dcr'].map(k=>`<option value="${k}"${u.role===k?' selected':''}>${RN[k]}</option>`).join('')}</select></label><label>Class<select id="e-room">${opts(u.classId,'None')}</select></label></div><label id="e-pw"><span id="e-pl"></span><input id="e-pass" autocomplete="off" maxlength="60"></label><p class="err" id="e-e" role="alert" hidden></p><div class="act"><button class="b">Save</button><button class="t r" type="button" id="e-block">${u.blocked?'Unblock':'Block'}</button></div></form>`;
+async function grant(u,role,classId,pass,btn){
+ err('e-e');const up=role!=='student';
+ if(up&&u.blocked)return err('e-e','Unblock this user first.');
+ if(up&&!classId)return err('e-e','Choose a class first.');
+ if(up&&users.filter(x=>x.id!==u.id&&x.classId===classId&&x.role!=='student').length>=2)return err('e-e','This batch already has two CR or DCR logins. Remove one first.');
+ if(up&&u.role==='student'&&!pass)return err('e-e','Set a password for them.');
+ if(up&&pass&&pass.length<6)return err('e-e','Use at least 6 characters for the password.');
+ btn.disabled=true;btn.textContent='Saving…';
+ try{const b=fs.batch(),d={role,classId};
+  if(up&&pass){const mail=u.id+'.'+nid()+'@cr.example.com',a=firebase.initializeApp(firebaseConfig,'n'+nid());
+   try{const x=a.auth();await x.setPersistence('none');d.staffUid=(await quick(x.createUserWithEmailAndPassword(mail,pass))).user.uid;await x.signOut()}finally{a.delete().catch(()=>{})}
+   b.set(fs.doc('logins/'+u.id),{email:mail})}
+  if(!up){d.staffUid='';b.delete(fs.doc('logins/'+u.id))}
+  b.update(fs.doc('users/'+u.id),d);await quick(b.commit());
+  const n=u.name||u.id;if(role!==u.role)log(up?'Made '+n+' '+RN[role]:'Removed '+RN[u.role]+' access from '+n,classId||u.classId);else if(up&&pass)log('Changed the password of '+n,classId);
+  at1=null;people();toast(up&&pass?'Saved. Give them the password.':'Saved')
+ }catch(x){err('e-e',why(x));btn.disabled=false;btn.textContent='Save'}
+}
+
+function door(cr,id,t){$('gs').hidden=cr;$('gc').hidden=!cr;err('se');err('ze',t);$('g-id').value='';$('z-pass').value='';$('z-id').value=id||'';if(cr)$(id?'z-pass':'z-id').focus()}
+$('cq').onclick=()=>door(true,isId($('g-id').value.trim())?$('g-id').value.trim():'');$('cb').onclick=()=>door(false);
+const look=id=>quick(fs.doc('logins/'+id).get({source:'server'}));
+$('gs').onsubmit=async e=>{e.preventDefault();const id=$('g-id').value.trim(),b=e.target.querySelector('.b');err('se');err('ge');
+ if(!isId(id))return err('se','Enter your Student ID, numbers only.');
+ b.disabled=true;try{
+  if((await look(id)).exists)return door(true,id,'This ID has CR access. Enter your password.');
+  const m=id+MAIL,p='student-'+id;
+  try{await quick(auth.signInWithEmailAndPassword(m,p))}catch(x){if(!/credential|not-found/.test(x.code))throw x;
+   try{await quick(auth.createUserWithEmailAndPassword(m,p))}catch(y){if(y.code==='auth/email-already-in-use')return err('se','This ID can’t log in. Talk to your CR.');throw y}}
+ }catch(x){err('se',why(x))}finally{b.disabled=false}};
+$('gc').onsubmit=async e=>{e.preventDefault();const id=$('z-id').value.trim(),p=$('z-pass').value,b=e.target.querySelector('.b');err('ze');err('ge');
+ if(!isId(id)&&!id.includes('@'))return err('ze','Enter your Student ID, numbers only.');if(!p)return err('ze','Enter your password.');
+ b.disabled=true;try{let m=id;if(isId(id)){const s=await look(id);if(!s.exists)return err('ze','This ID doesn’t have CR access.');m=s.data().email}
+  await quick(auth.signInWithEmailAndPassword(m,p))}catch(x){err('ze',/credential|wrong|not-found/.test(x.code)?'Wrong password.':why(x))}finally{b.disabled=false}};
+
+function start(u){
+ offs.forEach(f=>f());roomOff.forEach(f=>f());offs=[];roomOff=[];Object.keys(exOff).forEach(drop);user=u;me=null;rooms=null;room=null;state='wait';real={classes:[],items:[]};
+ door(false);
+ if(!u){const t=bye;bye='';return view('gate',t)}
+ view('load');
+ const lost=setTimeout(()=>{if(user===u&&!$('load').hidden&&(!me||!rooms))view('load','Still connecting. Check your internet, or log out and try again.')},12000);offs.push(()=>clearTimeout(lost));
+ offs.push(fs.collection('rooms').onSnapshot(s=>{if(s.metadata.fromCache&&!s.docs.length)return;rooms=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.id.localeCompare(b.id));settle();secs()},e=>view('load',why(e))));
+ if(u.uid===ownerUid){me={role:'owner',name:'Admin'};return settle()}
+ const roll=(u.email||'').split('@')[0].split('.')[0];
+ if(!isId(roll))return leave('Wrong email or password.');
+ const doc=fs.doc('users/'+roll);
+ offs.push(doc.onSnapshot({includeMetadataChanges:true},s=>{
+  if(s.metadata.hasPendingWrites)return;
+  if(!s.exists){if(!s.metadata.fromCache)doc.set({name:'',classId:'',gender:'',role:'student',blocked:false,staffUid:'',code:'',extra:[],at:Date.now()}).catch(e=>view('load',why(e)));return}
+  const d=s.data();if(d.staffUid&&d.staffUid!==u.uid)return leave('You have CR access now. Log in with the password you were given.');
+  if(!d.staffUid&&!u.email.endsWith(MAIL))return leave('Your CR access was removed. Log in with your Student ID.');
+  me={...d,roll};settle();
+ },()=>leave('Your access changed. Log in again.')));
+}
+
+navigator.serviceWorker?.addEventListener('message',e=>{if(okDay(e.data?.day||'')&&me)go(e.data.day)});
+let shutAt=0,lastX=0,lastY=0;for(const d of['dlg','mg'])$(d).addEventListener('close',()=>shutAt=Date.now());
+document.addEventListener('click',e=>{const b=e.target.closest('button'),near=e.clientX&&Math.abs(e.clientX-lastX)<30&&Math.abs(e.clientY-lastY)<30;
+ if((near&&Date.now()-shutAt<350)||(e.detail>1&&b&&!b.matches('.ar'))){e.preventDefault();e.stopImmediatePropagation()}lastX=e.clientX;lastY=e.clientY},true);
+if(typeof firebaseConfig!=='object'||!firebaseConfig.apiKey||!ownerUid)view('load','Firebase isn’t connected yet. Fill in config.js, then upload the folder to Netlify again.');
+else{firebase.initializeApp(firebaseConfig);auth=firebase.auth();fs=firebase.firestore();auth.onAuthStateChanged(start)}
+}
+</script></body></html>

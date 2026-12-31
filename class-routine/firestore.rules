@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner() {
+      return request.auth != null && request.auth.uid == 'AR66QPSNfLUnwmaxc7SNAAsi3Tp1';
+    }
+    function roll() {
+      return request.auth.token.email.split('@')[0].split('[.]')[0];
+    }
+    function user(r) {
+      return get(/databases/$(database)/documents/users/$(r)).data;
+    }
+    function live(r) {
+      return request.auth != null && roll() == r
+        && (exists(/databases/$(database)/documents/logins/$(r))
+          ? user(r).staffUid == request.auth.uid
+          : request.auth.token.email == r + '@student.example.com');
+    }
+    function member(c) {
+      return live(roll()) && user(roll()).classId == c && user(roll()).blocked == false;
+    }
+    function staff(c) {
+      return member(c) && user(roll()).role in ['cr', 'dcr']
+        && user(roll()).staffUid == request.auth.uid;
+    }
+    function guest(c) {
+      return get(/databases/$(database)/documents/rooms/$(c)/guests/$(roll())).data.subjects;
+    }
+    function active() {
+      return live(roll()) && user(roll()).blocked == false;
+    }
+    function codeFor(k, c) {
+      return get(/databases/$(database)/documents/codes/$(k)).data.classId == c;
+    }
+    function clean(d) {
+      return d.keys().hasOnly(['name', 'classId', 'gender', 'role', 'blocked', 'staffUid', 'code', 'extra', 'at'])
+        && d.name is string && d.name.size() <= 60
+        && d.gender in ['', 'Male', 'Female', 'Other']
+        && d.extra is list && d.extra.size() <= 8;
+    }
+    function lists(d) {
+      return d.keys().hasOnly(['name', 'from', 'want', 'subjects', 'no', 'code'])
+        && d.want is list && d.want.size() <= 20
+        && d.subjects is list && d.subjects.size() <= 20
+        && d.no is list && d.no.size() <= 40;
+    }
+    match /names/{c} {
+      allow read: if request.auth != null;
+      allow write: if owner() || staff(c);
+    }
+    match /codes/{k} {
+      allow get: if request.auth != null;
+      allow list, update: if owner();
+      allow create: if owner() || staff(request.resource.data.classId);
+      allow delete: if owner() || staff(resource.data.classId);
+    }
+    match /logins/{r} {
+      allow get: if true;
+      allow list, write: if owner();
+    }
+    match /users/{r} {
+      allow get: if owner() || live(r);
+      allow list: if owner() || staff(resource.data.classId);
+      allow create: if owner() || (live(r) && clean(request.resource.data)
+        && request.resource.data.role == 'student'
+        && request.resource.data.staffUid == ''
+        && request.resource.data.classId == ''
+        && request.resource.data.blocked == false);
+      allow update: if owner() || (live(r) && clean(request.resource.data)
+        && resource.data.blocked == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'classId', 'gender', 'code', 'extra'])
+        && (request.resource.data.classId == resource.data.classId
+          || (resource.data.role == 'student' && codeFor(request.resource.data.code, request.resource.data.classId))));
+      allow delete: if owner();
+    }
+    match /push/{r} {
+      allow get, delete: if live(r);
+      allow create, update: if live(r)
+        && request.resource.data.keys().hasOnly(['tokens', 'done'])
+        && request.resource.data.tokens is list && request.resource.data.tokens.size() <= 5
+        && request.resource.data.done is list && request.resource.data.done.size() <= 200;
+    }
+    match /rooms/{c} {
+      allow read: if request.auth != null;
+      allow write: if owner();
+      match /classes/{id} {
+        allow read: if owner() || member(c) || (active() && resource.data.name in guest(c));
+        allow write: if owner() || staff(c);
+      }
+      match /items/{id} {
+        allow read: if owner() || member(c)
+          || (active() && resource.data.course in guest(c))
+          || (active() && resource.data.type == 'holiday' && guest(c).size() > 0);
+        allow write: if owner() || staff(c);
+      }
+      match /private/{id} {
+        allow read, write: if owner() || staff(c);
+      }
+      match /guests/{r} {
+        allow get: if owner() || staff(c) || live(r);
+        allow list: if owner() || staff(c);
+        allow create: if live(r) && user(r).blocked == false && lists(request.resource.data)
+          && request.resource.data.subjects.size() == 0
+          && codeFor(request.resource.data.code, c);
+        allow update: if lists(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['want', 'subjects', 'no'])
+          && (owner() || staff(c) || (live(r) && resource.data.subjects.hasAll(request.resource.data.subjects)));
+        allow delete: if owner() || staff(c) || live(r);
+      }
+      match /log/{id} {
+        allow read: if owner() || staff(c);
+        allow create: if (owner() || staff(c)) && request.resource.data.uid == request.auth.uid;
+      }
+    }
+  }
+}
