@@ -7,4 +7,4 @@ const firebaseConfig = {
 
 const ownerUid = "AR66QPSNfLUnwmaxc7SNAAsi3Tp1";
 
-const vapidKey = "";
+const vapidKey = "BOSejD4dUGIuiSa1faUoBkWBbf8NcTt3U1h63RPs0xDnIK3P_YMjd0sHfct-0NetlNQBS_b31o7uT_kP79whBUU";
