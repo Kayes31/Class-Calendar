@@ -317,7 +317,7 @@ function enter(id){
  if(id===room&&state!=='off')return;roomOff.forEach(f=>f());roomOff=[];real={classes:[],items:[]};got={};room=id||null;state=room?'wait':'none';
  if(!room)return draw();
  const mineRoom=room,slow=setTimeout(()=>{if(state==='wait'&&room===mineRoom){state='slow';draw()}},10000);
- for(const c of['classes','items'])roomOff.push(fs.collection('rooms/'+room+'/'+c).onSnapshot(s=>{
+ for(const c of['classes','items'])roomOff.push(fs.collection('rooms/'+room+'/'+c).onSnapshot({includeMetadataChanges:true},s=>{
   real[c]=s.docs.map(x=>({...x.data(),id:x.id}));if(!s.metadata.fromCache||s.docs.length)got[c]=1;
   if(got.classes&&got.items){clearTimeout(slow);state='ok'}draw();if(c==='classes'&&got.classes&&!s.metadata.fromCache&&!s.metadata.hasPendingWrites)syncNames()
  },()=>{clearTimeout(slow);state='off';draw()}));
@@ -543,7 +543,7 @@ function start(u){
  if(!u){const t=bye;bye='';return view('gate',t)}
  view('load');
  const lost=setTimeout(()=>{if(user===u&&!$('load').hidden&&(!me||!rooms))view('load','Still connecting. Check your internet, or log out and try again.')},12000);offs.push(()=>clearTimeout(lost));
- offs.push(fs.collection('rooms').onSnapshot(s=>{if(s.metadata.fromCache&&!s.docs.length)return;rooms=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.id.localeCompare(b.id));settle();secs()},e=>view('load',why(e))));
+ offs.push(fs.collection('rooms').onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata.fromCache&&!s.docs.length)return;rooms=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>a.id.localeCompare(b.id));settle();secs()},e=>view('load',why(e))));
  if(u.uid===ownerUid){me={role:'owner',name:'Admin'};return settle()}
  const roll=(u.email||'').split('@')[0].split('.')[0];
  if(!isId(roll))return leave('Wrong email or password.');
