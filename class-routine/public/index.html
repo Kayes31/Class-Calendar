@@ -15,6 +15,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 .t{min-height:44px;padding:8px 10px;color:var(--link);font-weight:600}.t.r{color:var(--red)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .band{padding-inline:max(16px,calc((100vw - 1180px)/2))}
+.uni{font:600 17px/1.3 var(--f);color:var(--blue);letter-spacing:.02em}.full .uni{margin-bottom:10px}@media(max-width:350px){#top #ttl,#top h1{font-size:22px}#top .row{gap:4px}#today{padding:0 6px}}#top .uni{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #1d4650}.made{color:var(--soft);font-size:15px}.made strong{color:var(--ink);font-weight:600}.made a{color:var(--link);display:inline-block;padding:10px 0;overflow-wrap:anywhere}.made.band{padding-block:26px 84px;border-top:1px solid var(--line)}#gate .made{margin-top:34px;padding-top:16px;border-top:1px solid #1d4650;max-width:560px}
 .soft{color:var(--soft)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -36,10 +37,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 </style>
 <div id="load" class="full band"><h1>Class routine</h1><p class="soft" id="lm">Loading…</p><p id="lo" hidden><button class="b q" data-out>Log out</button></p></div>
 <div id="gate" class="full band" hidden>
-<h1>Class routine</h1><p class="soft">Classes, quizzes and deadlines for your class.</p><p class="err" id="ge" role="alert" hidden></p>
+<p class="uni">R. P. Shaha University</p><h1>Class routine</h1><p class="soft">Classes, quizzes and deadlines for your class.</p><p class="err" id="ge" role="alert" hidden></p>
 <form id="gs" novalidate><label>Student ID<input class="gi" id="g-id" inputmode="numeric" autocomplete="username" maxlength="12"></label><p class="err" id="se" role="alert" hidden></p><button class="b">Log in</button><p class="soft">You stay logged in on this device.</p><button class="t cq" type="button" id="cq">Are you a CR?</button></form>
-<form id="gc" novalidate hidden><h2>CR login</h2><label>Student ID<input class="gi" id="z-id" autocomplete="username" maxlength="80"></label><label>Password<input class="gi" id="z-pass" type="password" autocomplete="current-password"></label><p class="err" id="ze" role="alert" hidden></p><button class="b">Log in</button><button class="t cq" type="button" id="cb">Back to student login</button></form></div>
-<div id="first" class="full band" hidden><h1>Your profile</h1><p class="soft">Fill this in once to see your routine.</p><div id="ff"></div><p><button class="t" style="padding-left:0" data-out>Log out</button></p></div>
+<form id="gc" novalidate hidden><h2>CR login</h2><label>Student ID<input class="gi" id="z-id" autocomplete="username" maxlength="80"></label><label>Password<input class="gi" id="z-pass" type="password" autocomplete="current-password"></label><p class="err" id="ze" role="alert" hidden></p><button class="b">Log in</button><button class="t cq" type="button" id="cb">Back to student login</button></form><footer class="made"><p>Designed by <strong>Imrul Kayes Khan</strong></p><p>Contact: <a href="mailto:kayeskhan002@gmail.com">kayeskhan002@gmail.com</a></p></footer></div>
+<div id="first" class="full band" hidden><p class="uni">R. P. Shaha University</p><h1>Your profile</h1><p class="soft">Fill this in once to see your routine.</p><div id="ff"></div><p><button class="t" style="padding-left:0" data-out>Log out</button></p></div>
 <div id="main" hidden>
 <style>
 #top{background:radial-gradient(120% 130% at 12% 100%,#0b4a55 0,#07232a 45%,var(--bg) 100%);padding-block:18px 22px;border-bottom:1px solid #2a5661}
@@ -75,7 +76,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 .up em{font:650 28px/1 var(--f);color:var(--link);line-height:1}.up em small{display:block;font:500 13px/1.2 "Exo 2",sans-serif;color:var(--soft);margin-top:4px}
 .nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;margin:3px 0;overflow-wrap:anywhere}.up strong{display:block;line-height:1.25}.up.quiz em,.up.exam em{color:var(--red)}.up.did strong{text-decoration:line-through;opacity:.6}
 </style>
-<header id="top" class="band"><div id="me"></div><button id="hud" aria-label="Open today"><svg id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg><span id="nx"></span></button><div class="row"><h1 id="mon"></h1><button id="today">Today</button><button class="ar" id="prev" aria-label="Previous month">‹</button><button class="ar" id="nxt" aria-label="Next month">›</button></div></header>
+<header id="top" class="band"><p class="uni">R. P. Shaha University</p><div id="me"></div><button id="hud" aria-label="Open today"><svg id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg><span id="nx"></span></button><div class="row"><h1 id="mon"></h1><button id="today">Today</button><button class="ar" id="prev" aria-label="Previous month">‹</button><button class="ar" id="nxt" aria-label="Next month">›</button></div></header>
 <div id="note" class="band" hidden><div class="row"><p id="msg"></p><button class="b" id="start" hidden>Add my first class</button></div></div>
 <div id="cols" class="band">
 <section aria-label="Calendar"><div id="wd"></div><div id="grid"></div>
@@ -91,7 +92,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 .w strong{display:block;line-height:1.25}.w span{font-size:15px}
 button.w:hover strong{color:var(--link)}
 </style>
-<section id="week" class="band"><div class="hd"><h2>Weekly routine</h2><span class="act"><button class="b q" id="addS" hidden>Add a subject</button><button class="b" id="addC" hidden>Add class</button></span></div><div id="days"></div></section>
+<section id="week" class="band"><div class="hd"><h2>Weekly routine</h2><span class="act"><button class="b q" id="addS" hidden>Add a subject</button><button class="b" id="addC" hidden>Add class</button></span></div><div id="days"></div></section><footer class="made band"><p>Designed by <strong>Imrul Kayes Khan</strong></p><p>Contact: <a href="mailto:kayeskhan002@gmail.com">kayeskhan002@gmail.com</a></p></footer>
 </div>
 <style>
 #day{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5;overscroll-behavior:contain}
