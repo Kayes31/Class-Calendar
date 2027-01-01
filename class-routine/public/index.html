@@ -377,7 +377,7 @@ function pushCard(){
  else if(Notification.permission==='denied')h='<p>Notifications are blocked. Allow them for this site in your browser settings, then reload.</p>';
  else h=on?'<p>Notifications are on for this phone.</p><button class="t" id="pb">Turn off</button>':'<p>Get told about new quizzes, assignments and cancelled classes.</p><button class="b" id="pb">Turn on notifications</button>';
  e.innerHTML='<h2>Notifications</h2>'+h+(pushMsg?`<p class="err" role="alert">${esc(pushMsg)}</p>`:'');
- const b=$('pb');if(b)b.onclick=async()=>{b.disabled=true;pushMsg='';try{if(on)await pushOff();else if(await Notification.requestPermission()==='granted'){await pushSave();localStorage.setItem('push',me.roll);toast('Notifications are on')}}catch(x){pushMsg='That didn’t work. Check your internet and try again.'}pushCard()};
+ const b=$('pb');if(b)b.onclick=async()=>{b.disabled=true;pushMsg='';try{if(on)await pushOff();else if(await Notification.requestPermission()==='granted'){await pushSave();localStorage.setItem('push',me.roll);toast('Notifications are on')}}catch(x){pushMsg=(x?.message==='slow'||/fetch|network|unavailable/i.test(x?.message)||navigator.onLine===false?'Couldn’t connect. Check your internet and try again.':'Notifications couldn’t be turned on. Send this code to your CR: '+(x?.code||x?.name||'unknown'))}pushCard()};
 }
 async function tell(itemId,more){
  if(!KEY||!user||(!room&&!more))return;try{const t=await user.getIdToken();await fetch('/.netlify/functions/notify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(more||{classId:room,itemId})})}catch(e){}
